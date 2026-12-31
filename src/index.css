@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito Sans", system-ui, sans-serif;
+  --font-display: "Outfit", system-ui, sans-serif;
+  --color-brand: #0e7c66;
+  --color-brand-dark: #0a5f4e;
+  --color-brand-soft: #ddf1ea;
+  --color-ink: #14201b;
+  --color-mute: #5e6b65;
+  --color-line: #e6eae7;
+  --color-soft: #f3f6f4;
+  --color-gold: #f2b33d;
+  --color-wa: #1f8a4c;
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display font-semibold leading-tight;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Animasi ringan ---------- */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+.anim-fade-up { animation: fade-up 0.5s ease-out both; }
+.anim-fade-in { animation: fade-in 0.35s ease-out both; }
+dialog.anim-dialog[open] { animation: pop 0.22s ease-out both; }
+dialog.anim-dialog[open]::backdrop { animation: fade-in 0.22s ease-out both; }
+
+/* Hormati pengaturan "kurangi gerakan" di perangkat pengguna */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  dialog.anim-dialog[open]::backdrop { animation: none !important; }
+}
